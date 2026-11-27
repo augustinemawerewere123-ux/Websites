@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free QR Code Generator – Download PNG or SVG | BizToolbox</title>
+<meta name="description" content="Turn any link or text into a QR code and download it as a PNG or SVG. Free, no sign-up, no expiry, and made privately in your browser.">
+<link rel="canonical" href="https://biztoolbox.example/tools/qr-code-generator/">
+<meta name="theme-color" content="#FFD02B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BizToolbox">
+<meta property="og:title" content="Free QR Code Generator – Download PNG or SVG | BizToolbox">
+<meta property="og:description" content="Turn any link or text into a QR code and download it as a PNG or SVG. Free, no sign-up, no expiry, and made privately in your browser.">
+<meta property="og:url" content="https://biztoolbox.example/tools/qr-code-generator/">
+<meta property="og:image" content="https://biztoolbox.example/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- GOOGLE ADSENSE: after your site is approved, paste your AdSense <script> snippet here (leave empty until then). -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Generator","url":"https://biztoolbox.example/tools/qr-code-generator/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","description":"Turn any link or text into a QR code and download it as a PNG or SVG. Free, no sign-up, no expiry, and made privately in your browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the QR code generator free for business use?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use the codes on packaging, menus, posters, business cards or websites. There is no watermark and no fee."}},{"@type":"Question","name":"Will my QR code ever stop working?","acceptedAnswer":{"@type":"Answer","text":"No. These are static codes with the information built into the pattern, so they do not depend on our website. They work as long as the link or text inside them stays valid."}},{"@type":"Question","name":"Do you track who scans my code?","acceptedAnswer":{"@type":"Answer","text":"No. We do not see your content and we cannot count scans, because the code never passes through our servers."}},{"@type":"Question","name":"What does error correction mean?","acceptedAnswer":{"@type":"Answer","text":"It adds backup data so a code can still scan if it gets scratched or partly covered. Higher levels make a denser code, so Medium suits most uses and High suits things that will be printed on rough surfaces."}},{"@type":"Question","name":"Should I download PNG or SVG?","acceptedAnswer":{"@type":"Answer","text":"PNG is perfect for documents, social posts and web pages. SVG is a scalable vector file, ideal for large prints such as banners, because it never turns blurry."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biztoolbox.example/"},{"@type":"ListItem","position":2,"name":"QR Code Generator","item":"https://biztoolbox.example/tools/qr-code-generator/"}]}</script>
+</head>
+<body data-theme="qr">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/" aria-label="BizToolbox home"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-logo"/></svg><span>BizToolbox</span></a>
+<nav aria-label="Main"><ul class="nav"><li><a href="/tools/invoice-generator/">Invoices</a></li><li><a href="/tools/qr-code-generator/" aria-current="page">QR Codes</a></li><li><a href="/tools/profit-margin-calculator/">Margins</a></li><li><a href="/tools/social-media-image-sizes/">Image Sizes</a></li><li><a href="/tools/business-name-generator/">Business Names</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div><h1>Free QR Code Generator</h1><p class="lede">Paste a link or type some text and download a crisp QR code in seconds. No sign-up, no expiry date, no tracking.</p>
+<ul class="badges"><li>100% free</li><li>PNG + SVG</li><li>Never expires</li><li>Private</li></ul></div>
+<span class="sticker sticker--lg hero-icon" style="--c:#fff"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-qr"/></svg></span>
+</div></section>
+<div class="wrap layout">
+<div class="content">
+<section class="card tool" id="tool" aria-labelledby="tool-title">
+<h2 id="tool-title" class="tool-title">Make your QR code</h2>
+<noscript><p class="error">This tool needs JavaScript. Please switch it on in your browser.</p></noscript>
+<div class="qr-layout">
+ <form id="q-form" onsubmit="return false">
+  <label for="q-text">Your link or text
+   <textarea id="q-text" rows="4" maxlength="1000" placeholder="https://yourbusiness.com" autocomplete="off" spellcheck="false"></textarea></label>
+  <div class="grid2">
+   <label>Colour of the code<input id="q-fg" type="color" value="#161338"></label>
+   <label>Background colour<input id="q-bg" type="color" value="#ffffff"></label>
+   <label>PNG size<select id="q-px"><option value="300">Small (300 px)</option><option value="600" selected>Medium (600 px)</option><option value="1200">Large (1200 px)</option><option value="2000">Print (2000 px)</option></select></label>
+   <label>Error correction<select id="q-ecc"><option value="L">Low</option><option value="M" selected>Medium (best)</option><option value="Q">Quartile</option><option value="H">High</option></select></label>
+  </div>
+  <div id="q-msg" role="status" aria-live="polite"></div>
+  <div class="btn-row">
+   <button class="btn" type="button" id="q-dl-png" disabled>Download PNG</button>
+   <button class="btn btn--ghost" type="button" id="q-dl-svg" disabled>Download SVG</button>
+   <button class="btn btn--ghost" type="button" id="q-clear">Clear</button>
+  </div>
+ </form>
+ <div class="qr-preview" aria-live="polite">
+  <p id="q-empty" style="margin:0;font-weight:800">Your QR code will appear here.<br><span style="font-weight:600">Type something on the left.</span></p>
+  <canvas id="q-canvas" width="300" height="300" hidden role="img" aria-label="Your generated QR code"></canvas>
+  <p id="q-size" class="hint" style="margin:0"></p>
+ </div>
+</div></section>
+<aside class="ad-slot ad-slot--top" aria-label="Advertisement placeholder" data-ad-slot="top">
+  <!-- ============ ADSENSE PLACEHOLDER: TOP OF GUIDE ============
+       Paste your Google AdSense ad unit code BELOW this comment, then delete the
+       <span class="ad-slot__label"> line so the "placeholder" label disappears. -->
+  <span class="ad-slot__label">AD PLACEHOLDER &middot; Top of guide &middot; responsive, e.g. 728x90 or 336x280</span>
+  <!-- ============ END ADSENSE PLACEHOLDER: TOP OF GUIDE ============ -->
+</aside>
+<article class="guide">
+<h2>How to make a QR code in three steps</h2>
+<p>A QR code is a small square picture that a phone camera reads as text or a web address. This free QR code generator turns whatever you type into a crisp image you can drop into a flyer, menu or shop window. The code is created on your own device, so nothing you type is sent to a server.</p>
+<ol>
+<li><strong>Type or paste your content.</strong> A web link is the most common choice, but any short text works: a phone number, a promo code or a Wi-Fi hint. If you enter a bare domain such as mybakery.com we add https:// for you.</li>
+<li><strong>Pick colours and size.</strong> Dark code on a light background scans best. For print, choose the largest size; for a website or social post, medium is plenty.</li>
+<li><strong>Download.</strong> Press the PNG button for a picture you can paste into any document, or choose SVG when a printer asks for a vector file that stays sharp at any size.</li>
+</ol>
+<aside class="ad-slot ad-slot--mid" aria-label="Advertisement placeholder" data-ad-slot="mid">
+  <!-- ============ ADSENSE PLACEHOLDER: MIDDLE OF GUIDE ============
+       Paste your Google AdSense ad unit code BELOW this comment, then delete the
+       <span class="ad-slot__label"> line so the "placeholder" label disappears. -->
+  <span class="ad-slot__label">AD PLACEHOLDER &middot; Middle of guide &middot; responsive, e.g. 336x280 or in-article</span>
+  <!-- ============ END ADSENSE PLACEHOLDER: MIDDLE OF GUIDE ============ -->
+</aside>
+<h2>Static codes never expire</h2>
+<p>Many websites offer &ldquo;dynamic&rdquo; codes that secretly point to their own server and then switch off unless you pay. The codes made here are static: your link is written straight into the pattern, so they keep working for as long as your link does. The trade-off is that you cannot change the destination later, so point the code at a web address that you control.</p>
+<h2>Make sure it scans before you print</h2>
+<ul>
+<li><strong>Test with two phones</strong>, one old and one new, before anything goes to the printer.</li>
+<li><strong>Keep the quiet border.</strong> The blank margin around the code is part of the design. Cropping it makes scanning fail.</li>
+<li><strong>Print it big enough.</strong> About 2 cm (under an inch) square is the practical minimum. Add more size for posters that people read from a distance.</li>
+<li><strong>Shorter text means simpler codes.</strong> A short link produces larger squares that scan faster than a long one.</li>
+<li><strong>Add a call to action.</strong> People scan more often when a tiny label says what will happen, such as &ldquo;Scan to see the menu&rdquo;.</li>
+</ul>
+</article>
+<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Quick questions</h2>
+<details><summary>Is the QR code generator free for business use?</summary><p>Yes. Use the codes on packaging, menus, posters, business cards or websites. There is no watermark and no fee.</p></details>
+<details><summary>Will my QR code ever stop working?</summary><p>No. These are static codes with the information built into the pattern, so they do not depend on our website. They work as long as the link or text inside them stays valid.</p></details>
+<details><summary>Do you track who scans my code?</summary><p>No. We do not see your content and we cannot count scans, because the code never passes through our servers.</p></details>
+<details><summary>What does error correction mean?</summary><p>It adds backup data so a code can still scan if it gets scratched or partly covered. Higher levels make a denser code, so Medium suits most uses and High suits things that will be printed on rough surfaces.</p></details>
+<details><summary>Should I download PNG or SVG?</summary><p>PNG is perfect for documents, social posts and web pages. SVG is a scalable vector file, ideal for large prints such as banners, because it never turns blurry.</p></details>
+</section>
+<section aria-labelledby="more-title"><h2 id="more-title">Try these free tools next</h2><div class="related"><a class="tool-link" href="/tools/invoice-generator/"><span class="sticker " style="--c:#2F6BFF"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-invoice"/></svg></span><span><strong>Invoice Generator</strong><span class="d">Fill in a form, download a clean PDF invoice.</span></span></a><a class="tool-link" href="/tools/social-media-image-sizes/"><span class="sticker " style="--c:#FF8A1F"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-sizes"/></svg></span><span><strong>Social Media Image Size Guide</strong><span class="d">Every post, banner and story size in one cheat sheet.</span></span></a></div></section>
+</div>
+<aside class="sidebar" aria-label="Sidebar">
+<aside class="ad-slot ad-slot--sidebar" aria-label="Advertisement placeholder" data-ad-slot="sidebar">
+  <!-- ============ ADSENSE PLACEHOLDER: SIDEBAR, DESKTOP ONLY ============
+       Paste your Google AdSense ad unit code BELOW this comment, then delete the
+       <span class="ad-slot__label"> line so the "placeholder" label disappears. -->
+  <span class="ad-slot__label">AD PLACEHOLDER &middot; Sidebar, desktop only &middot; 300x600 or 300x250</span>
+  <!-- ============ END ADSENSE PLACEHOLDER: SIDEBAR, DESKTOP ONLY ============ -->
+</aside>
+</aside>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="logo" href="/"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-logo"/></svg><span>BizToolbox</span></a><p style="margin-top:12px;color:#CFCBF5;max-width:34ch">Free, friendly tools for small businesses. Everything runs in your browser.</p></div>
+<div><h2>Free tools</h2><ul><li><a href="/tools/invoice-generator/">Invoice Generator</a></li><li><a href="/tools/qr-code-generator/">QR Code Generator</a></li><li><a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a></li><li><a href="/tools/social-media-image-sizes/">Social Media Image Size Guide</a></li><li><a href="/tools/business-name-generator/">Business Name Generator</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li></ul></div>
+</div>
+<p class="copy">&copy; <span id="year">2026</span> BizToolbox. Free tools, no sign-up. Not financial, legal or tax advice.</p>
+</div></footer>
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/vendor/qrcode.js" defer></script>
+<script src="/assets/js/qr.js" defer></script>
+</body>
+</html>

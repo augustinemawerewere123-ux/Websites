@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Business Name Generator – Ideas from Keywords | BizToolbox</title>
+<meta name="description" content="Type a few keywords and get 24 business name ideas in your choice of style. Save favourites and check the .com in one click. Free, no sign-up.">
+<link rel="canonical" href="https://biztoolbox.example/tools/business-name-generator/">
+<meta name="theme-color" content="#FFD02B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BizToolbox">
+<meta property="og:title" content="Free Business Name Generator – Ideas from Keywords | BizToolbox">
+<meta property="og:description" content="Type a few keywords and get 24 business name ideas in your choice of style. Save favourites and check the .com in one click. Free, no sign-up.">
+<meta property="og:url" content="https://biztoolbox.example/tools/business-name-generator/">
+<meta property="og:image" content="https://biztoolbox.example/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- GOOGLE ADSENSE: after your site is approved, paste your AdSense <script> snippet here (leave empty until then). -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Business Name Generator","url":"https://biztoolbox.example/tools/business-name-generator/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","description":"Type a few keywords and get 24 business name ideas in your choice of style. Save favourites and check the .com in one click. Free, no sign-up.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are the generated names unique?","acceptedAnswer":{"@type":"Answer","text":"The ideas are mixed together from your keywords and word lists, so someone else may already use a similar name. Always check the trademark register, the business register and the domain before you commit."}},{"@type":"Question","name":"Does the tool check if a domain is available?","acceptedAnswer":{"@type":"Answer","text":"It cannot confirm availability itself. The Check.com button opens the ICANN lookup, which shows whether that domain is already registered and by whom."}},{"@type":"Question","name":"How many names can I generate?","acceptedAnswer":{"@type":"Answer","text":"As many as you like. Press the button again for a fresh batch of 24."}},{"@type":"Question","name":"Where are my saved names stored?","acceptedAnswer":{"@type":"Answer","text":"Only in your own browser, on your own device. Nothing is sent to us, so clearing your browser data will clear your saved list."}},{"@type":"Question","name":"Do my keywords get stored?","acceptedAnswer":{"@type":"Answer","text":"No. Names are generated in your browser and your keywords are never uploaded."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biztoolbox.example/"},{"@type":"ListItem","position":2,"name":"Business Name Generator","item":"https://biztoolbox.example/tools/business-name-generator/"}]}</script>
+</head>
+<body data-theme="names">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/" aria-label="BizToolbox home"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-logo"/></svg><span>BizToolbox</span></a>
+<nav aria-label="Main"><ul class="nav"><li><a href="/tools/invoice-generator/">Invoices</a></li><li><a href="/tools/qr-code-generator/">QR Codes</a></li><li><a href="/tools/profit-margin-calculator/">Margins</a></li><li><a href="/tools/social-media-image-sizes/">Image Sizes</a></li><li><a href="/tools/business-name-generator/" aria-current="page">Business Names</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div><h1>Free Business Name Generator</h1><p class="lede">Stuck on a name? Type a few keywords and get a fresh batch of ideas in the style you like. Save your favourites and check the domain.</p>
+<ul class="badges"><li>100% free</li><li>Unlimited ideas</li><li>Save favourites</li><li>No sign-up</li></ul></div>
+<span class="sticker sticker--lg hero-icon" style="--c:#fff"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-names"/></svg></span>
+</div></section>
+<div class="wrap layout">
+<div class="content">
+<section class="card tool" id="tool" aria-labelledby="tool-title">
+<h2 id="tool-title" class="tool-title">Find a name</h2>
+<noscript><p class="error">This tool needs JavaScript. Please switch it on in your browser.</p></noscript>
+<form id="n-form" novalidate>
+ <div class="grid2">
+  <label>Your keywords (separate with commas)<input id="n-keys" placeholder="coffee, bakery, morning" maxlength="80" autocomplete="off"></label>
+  <label>Style<select id="n-style"><option value="any">Any style</option><option value="modern">Modern &amp; clean</option><option value="playful">Playful &amp; fun</option><option value="classic">Classic &amp; established</option><option value="techy">Techy &amp; digital</option></select></label>
+ </div>
+ <label class="check"><input type="checkbox" id="n-short"> Short names only (10 letters or fewer)</label>
+ <div id="n-msg" role="status" aria-live="polite"></div>
+ <div class="btn-row"><button class="btn" type="submit">Generate names</button><button class="btn btn--ghost" type="button" id="n-more" hidden>Give me more</button></div>
+</form>
+<p id="n-count" class="hint" style="margin-top:14px" aria-live="polite"></p>
+<div id="n-results" class="name-grid"></div>
+<div id="fav-box" class="fav-box" hidden>
+ <h3>&starf; Your saved names</h3>
+ <div id="fav-list" class="name-grid"></div>
+ <button type="button" class="btn btn--ghost btn--small" id="fav-clear" style="margin-top:12px">Clear saved names</button>
+</div>
+<p class="hint" style="margin-top:16px">Always search the trademark register and company register in your country before you commit to a name.</p>
+</section>
+<aside class="ad-slot ad-slot--top" aria-label="Advertisement placeholder" data-ad-slot="top">
+  <!-- ============ ADSENSE PLACEHOLDER: TOP OF GUIDE ============
+       Paste your Google AdSense ad unit code BELOW this comment, then delete the
+       <span class="ad-slot__label"> line so the "placeholder" label disappears. -->
+  <span class="ad-slot__label">AD PLACEHOLDER &middot; Top of guide &middot; responsive, e.g. 728x90 or 336x280</span>
+  <!-- ============ END ADSENSE PLACEHOLDER: TOP OF GUIDE ============ -->
+</aside>
+<article class="guide">
+<h2>How to use the business name generator</h2>
+<p>Choosing a name is hard because a blank page gives you nothing to react to. This generator gives you a long list of ideas built around your own keywords, so you can spot the ones that feel right and quickly discard the rest.</p>
+<ol>
+<li><strong>Enter keywords.</strong> Type one to four words that describe what you sell or the feeling you want, separated by commas. Try &ldquo;coffee, morning&rdquo; or &ldquo;plumbing, fast&rdquo;.</li>
+<li><strong>Choose a style.</strong> Modern names are short and clean, playful names are bouncy, classic names sound established and techy names sound like software. &ldquo;Any style&rdquo; mixes them all.</li>
+<li><strong>Generate, then save.</strong> Press the button for 24 ideas. Star the ones you like and they stay in your saved list on this device. Press again for a fresh batch as often as you like.</li>
+</ol>
+<aside class="ad-slot ad-slot--mid" aria-label="Advertisement placeholder" data-ad-slot="mid">
+  <!-- ============ ADSENSE PLACEHOLDER: MIDDLE OF GUIDE ============
+       Paste your Google AdSense ad unit code BELOW this comment, then delete the
+       <span class="ad-slot__label"> line so the "placeholder" label disappears. -->
+  <span class="ad-slot__label">AD PLACEHOLDER &middot; Middle of guide &middot; responsive, e.g. 336x280 or in-article</span>
+  <!-- ============ END ADSENSE PLACEHOLDER: MIDDLE OF GUIDE ============ -->
+</aside>
+<h2>How to pick the winner</h2>
+<ul>
+<li><strong>Say it out loud.</strong> If you stumble over it, or have to spell it twice on the phone, keep looking.</li>
+<li><strong>Check the domain.</strong> Use the Check .com button to see who owns that web address. A name with a matching domain is far easier to promote.</li>
+<li><strong>Search social handles</strong> on the platforms your customers use, so you can be consistent everywhere.</li>
+<li><strong>Look for clashes.</strong> Search your country's trademark register and local business register so you do not copy an existing company.</li>
+<li><strong>Ask five people.</strong> Show your shortlist to potential customers, not only friends, and note which name they still remember tomorrow.</li>
+<li><strong>Keep it easy to type.</strong> Avoid hyphens, numbers and unusual spellings that customers will get wrong when they search for you.</li>
+<li><strong>Think long term.</strong> A town name or a single product in your title can box you in if you later expand.</li>
+</ul>
+<h2>Descriptive or brandable?</h2>
+<p>A descriptive name such as &ldquo;Quick Fix Plumbing&rdquo; explains itself and helps people find you in search. An invented brandable name such as &ldquo;Plumbly&rdquo; is easier to own and trademark, but needs more marketing to build meaning. You can have both: pick a brandable name and add a plain-words tagline underneath.</p>
+</article>
+<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Quick questions</h2>
+<details><summary>Are the generated names unique?</summary><p>The ideas are mixed together from your keywords and word lists, so someone else may already use a similar name. Always check the trademark register, the business register and the domain before you commit.</p></details>
+<details><summary>Does the tool check if a domain is available?</summary><p>It cannot confirm availability itself. The Check .com button opens the ICANN lookup, which shows whether that domain is already registered and by whom.</p></details>
+<details><summary>How many names can I generate?</summary><p>As many as you like. Press the button again for a fresh batch of 24.</p></details>
+<details><summary>Where are my saved names stored?</summary><p>Only in your own browser, on your own device. Nothing is sent to us, so clearing your browser data will clear your saved list.</p></details>
+<details><summary>Do my keywords get stored?</summary><p>No. Names are generated in your browser and your keywords are never uploaded.</p></details>
+</section>
+<section aria-labelledby="more-title"><h2 id="more-title">Try these free tools next</h2><div class="related"><a class="tool-link" href="/tools/social-media-image-sizes/"><span class="sticker " style="--c:#FF8A1F"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-sizes"/></svg></span><span><strong>Social Media Image Size Guide</strong><span class="d">Every post, banner and story size in one cheat sheet.</span></span></a><a class="tool-link" href="/tools/qr-code-generator/"><span class="sticker " style="--c:#FF4F9A"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-qr"/></svg></span><span><strong>QR Code Generator</strong><span class="d">Link or text in, crisp QR code out.</span></span></a></div></section>
+</div>
+<aside class="sidebar" aria-label="Sidebar">
+<aside class="ad-slot ad-slot--sidebar" aria-label="Advertisement placeholder" data-ad-slot="sidebar">
+  <!-- ============ ADSENSE PLACEHOLDER: SIDEBAR, DESKTOP ONLY ============
+       Paste your Google AdSense ad unit code BELOW this comment, then delete the
+       <span class="ad-slot__label"> line so the "placeholder" label disappears. -->
+  <span class="ad-slot__label">AD PLACEHOLDER &middot; Sidebar, desktop only &middot; 300x600 or 300x250</span>
+  <!-- ============ END ADSENSE PLACEHOLDER: SIDEBAR, DESKTOP ONLY ============ -->
+</aside>
+</aside>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="logo" href="/"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-logo"/></svg><span>BizToolbox</span></a><p style="margin-top:12px;color:#CFCBF5;max-width:34ch">Free, friendly tools for small businesses. Everything runs in your browser.</p></div>
+<div><h2>Free tools</h2><ul><li><a href="/tools/invoice-generator/">Invoice Generator</a></li><li><a href="/tools/qr-code-generator/">QR Code Generator</a></li><li><a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a></li><li><a href="/tools/social-media-image-sizes/">Social Media Image Size Guide</a></li><li><a href="/tools/business-name-generator/">Business Name Generator</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li></ul></div>
+</div>
+<p class="copy">&copy; <span id="year">2026</span> BizToolbox. Free tools, no sign-up. Not financial, legal or tax advice.</p>
+</div></footer>
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/names.js" defer></script>
+</body>
+</html>

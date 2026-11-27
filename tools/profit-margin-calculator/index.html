@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Profit Margin &amp; Markup Calculator (Free) | BizToolbox</title>
+<meta name="description" content="Work out profit margin, markup and selling price from your cost. Switch between margin and markup in one click. Free, instant, no sign-up.">
+<link rel="canonical" href="https://biztoolbox.example/tools/profit-margin-calculator/">
+<meta name="theme-color" content="#FFD02B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BizToolbox">
+<meta property="og:title" content="Profit Margin &amp; Markup Calculator (Free) | BizToolbox">
+<meta property="og:description" content="Work out profit margin, markup and selling price from your cost. Switch between margin and markup in one click. Free, instant, no sign-up.">
+<meta property="og:url" content="https://biztoolbox.example/tools/profit-margin-calculator/">
+<meta property="og:image" content="https://biztoolbox.example/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- GOOGLE ADSENSE: after your site is approved, paste your AdSense <script> snippet here (leave empty until then). -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Profit Margin Calculator","url":"https://biztoolbox.example/tools/profit-margin-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","description":"Work out profit margin, markup and selling price from your cost. Switch between margin and markup in one click. Free, instant, no sign-up.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which should I track, margin or markup?","acceptedAnswer":{"@type":"Answer","text":"Track margin when you want to know how much of each sale you keep, because it compares to your sales figures. Use markup as a quick way to set a price from a cost. This calculator shows both so you can see the whole picture."}},{"@type":"Question","name":"Can a margin be over 100%?","acceptedAnswer":{"@type":"Answer","text":"No. Profit can never be more than the selling price, so margin tops out below 100%. Markup, however, can be any size, because it is measured against the cost."}},{"@type":"Question","name":"What is a good profit margin?","acceptedAnswer":{"@type":"Answer","text":"It depends on your industry. Supermarkets run on thin margins, while software and services can be much higher. Compare yourself with similar businesses and make sure your margin covers your overheads."}},{"@type":"Question","name":"Should I enter prices with or without tax?","acceptedAnswer":{"@type":"Answer","text":"Without. Enter your cost and your selling price excluding sales tax or VAT, otherwise the tax you pass on to the government will look like profit."}},{"@type":"Question","name":"Is my data saved anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The calculation happens in your browser and nothing is sent or stored."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biztoolbox.example/"},{"@type":"ListItem","position":2,"name":"Profit Margin Calculator","item":"https://biztoolbox.example/tools/profit-margin-calculator/"}]}</script>
+</head>
+<body data-theme="margin">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/" aria-label="BizToolbox home"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-logo"/></svg><span>BizToolbox</span></a>
+<nav aria-label="Main"><ul class="nav"><li><a href="/tools/invoice-generator/">Invoices</a></li><li><a href="/tools/qr-code-generator/">QR Codes</a></li><li><a href="/tools/profit-margin-calculator/" aria-current="page">Margins</a></li><li><a href="/tools/social-media-image-sizes/">Image Sizes</a></li><li><a href="/tools/business-name-generator/">Business Names</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div><h1>Profit Margin &amp; Markup Calculator</h1><p class="lede">Know your real profit before you price anything. Find your margin, or work backwards from the margin or markup you want.</p>
+<ul class="badges"><li>100% free</li><li>Instant results</li><li>Margin + markup</li><li>Private</li></ul></div>
+<span class="sticker sticker--lg hero-icon" style="--c:#fff"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-margin"/></svg></span>
+</div></section>
+<div class="wrap layout">
+<div class="content">
+<section class="card tool" id="tool" aria-labelledby="tool-title">
+<h2 id="tool-title" class="tool-title">Calculate your profit</h2>
+<noscript><p class="error">This calculator needs JavaScript. Please switch it on in your browser.</p></noscript>
+<div class="tabs" role="group" aria-label="What do you want to work out?">
+ <button class="tab" type="button" data-mode="find" aria-selected="true">Find my margin</button>
+ <button class="tab" type="button" data-mode="margin" aria-selected="false">Set price by margin</button>
+ <button class="tab" type="button" data-mode="markup" aria-selected="false">Set price by markup</button>
+</div>
+<form id="m-form" novalidate>
+ <div class="grid2">
+  <label>Cost per item<input id="m-cost" type="number" min="0" step="any" inputmode="decimal"></label>
+  <label id="wrap-price">Selling price<input id="m-price" type="number" min="0" step="any" inputmode="decimal"></label>
+  <label id="wrap-margin" hidden>Margin you want (%)<input id="m-margin" type="number" min="0" max="99.99" step="any" inputmode="decimal"></label>
+  <label id="wrap-markup" hidden>Markup you want (%)<input id="m-markup" type="number" min="0" step="any" inputmode="decimal"></label>
+  <label>Currency<select id="m-cur"></select></label>
+  <label>Units sold <span class="hint" style="display:inline;margin:0">(optional)</span><input id="m-units" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
+ </div>
+ <div id="m-msg" role="status" aria-live="polite"></div>
+ <div id="m-results" hidden aria-live="polite">
+  <div class="results">
+   <div class="stat stat--hero"><small>Selling price</small><b id="r-price"></b></div>
+   <div class="stat"><small>Profit per item</small><b id="r-profit"></b></div>
+   <div class="stat"><small>Profit margin</small><b id="r-margin"></b></div>
+   <div class="stat"><small>Markup</small><b id="r-markup"></b></div>
+  </div>
+  <p id="r-tot" style="margin:14px 0 0;font-weight:700"></p>
+ </div>
+</form>
+<details class="mini"><summary>Quick conversion: markup to margin</summary>
+ <div class="table-wrap"><table><thead><tr><th>Markup</th><th>Margin</th></tr></thead><tbody><tr><td>10%</td><td>9.1%</td></tr><tr><td>20%</td><td>16.7%</td></tr><tr><td>25%</td><td>20.0%</td></tr><tr><td>30%</td><td>23.1%</td></tr><tr><td>40%</td><td>28.6%</td></tr><tr><td>50%</td><td>33.3%</td></tr><tr><td>75%</td><td>42.9%</td></tr><tr><td>100%</td><td>50.0%</td></tr><tr><td>150%</td><td>60.0%</td></tr><tr><td>200%</td><td>66.7%</td></tr></tbody></table></div>
+ <p class="hint" style="margin:10px 0">Margin is always smaller than markup.</p></details>
+</section>
+<aside class="ad-slot ad-slot--top" aria-label="Advertisement placeholder" data-ad-slot="top">
+  <!-- ============ ADSENSE PLACEHOLDER: TOP OF GUIDE ============
+       Paste your Google AdSense ad unit code BELOW this comment, then delete the
+       <span class="ad-slot__label"> line so the "placeholder" label disappears. -->
+  <span class="ad-slot__label">AD PLACEHOLDER &middot; Top of guide &middot; responsive, e.g. 728x90 or 336x280</span>
+  <!-- ============ END ADSENSE PLACEHOLDER: TOP OF GUIDE ============ -->
+</aside>
+<article class="guide">
+<h2>Margin vs markup: what is the difference?</h2>
+<p>These two percentages describe the same profit in different ways, and mixing them up is one of the most expensive pricing mistakes a small business can make. <strong>Margin</strong> is profit as a share of the selling price. <strong>Markup</strong> is profit as a share of what the item cost you.</p>
+<p>Take a product that costs 60 to buy and sells for 100. Profit is 40. Margin is 40 divided by 100, which is 40%. Markup is 40 divided by 60, which is 66.7%. Same sale, two different numbers. A shop that &ldquo;marks up everything by 50%&rdquo; earns a margin of only 33%, which can come as a shock when the bills arrive.</p>
+<h2>How to use this profit margin calculator</h2>
+<ol>
+<li><strong>Find my margin.</strong> Enter what an item costs you and what you charge. You get profit, margin and markup instantly.</li>
+<li><strong>Set price by margin.</strong> Enter your cost and the margin you want to keep. The tool works out the price to charge.</li>
+<li><strong>Set price by markup.</strong> Prefer to think in markup, as many wholesalers do? Enter your cost and markup and read off the price.</li>
+</ol>
+<aside class="ad-slot ad-slot--mid" aria-label="Advertisement placeholder" data-ad-slot="mid">
+  <!-- ============ ADSENSE PLACEHOLDER: MIDDLE OF GUIDE ============
+       Paste your Google AdSense ad unit code BELOW this comment, then delete the
+       <span class="ad-slot__label"> line so the "placeholder" label disappears. -->
+  <span class="ad-slot__label">AD PLACEHOLDER &middot; Middle of guide &middot; responsive, e.g. 336x280 or in-article</span>
+  <!-- ============ END ADSENSE PLACEHOLDER: MIDDLE OF GUIDE ============ -->
+</aside>
+<h2>The formulas in plain words</h2>
+<ul>
+<li>Profit = selling price minus cost</li>
+<li>Margin % = profit &divide; selling price &times; 100</li>
+<li>Markup % = profit &divide; cost &times; 100</li>
+<li>Price from margin = cost &divide; (1 minus margin)</li>
+<li>Price from markup = cost &times; (1 plus markup)</li>
+</ul>
+<h2>Pricing tips for small businesses</h2>
+<p>Remember that these figures show gross profit, meaning the money left after the direct cost of the item. Rent, wages, card fees, delivery and tax still have to come out of it. Aim for a margin that covers those overheads with something to spare, and recalculate whenever a supplier changes a price.</p>
+<p>Here is a worked example. To earn a 30% margin on an item that costs 70, divide 70 by 0.7 and charge 100. A 30% markup on the same cost would only give a price of 91, which leaves you with a margin of about 23%. That gap is exactly why it pays to decide which number you are using before you price anything.</p>
+<p> If a quick check shows a negative profit, this tool warns you before you print the price tag.</p>
+</article>
+<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Quick questions</h2>
+<details><summary>Which should I track, margin or markup?</summary><p>Track margin when you want to know how much of each sale you keep, because it compares to your sales figures. Use markup as a quick way to set a price from a cost. This calculator shows both so you can see the whole picture.</p></details>
+<details><summary>Can a margin be over 100%?</summary><p>No. Profit can never be more than the selling price, so margin tops out below 100%. Markup, however, can be any size, because it is measured against the cost.</p></details>
+<details><summary>What is a good profit margin?</summary><p>It depends on your industry. Supermarkets run on thin margins, while software and services can be much higher. Compare yourself with similar businesses and make sure your margin covers your overheads.</p></details>
+<details><summary>Should I enter prices with or without tax?</summary><p>Without. Enter your cost and your selling price excluding sales tax or VAT, otherwise the tax you pass on to the government will look like profit.</p></details>
+<details><summary>Is my data saved anywhere?</summary><p>No. The calculation happens in your browser and nothing is sent or stored.</p></details>
+</section>
+<section aria-labelledby="more-title"><h2 id="more-title">Try these free tools next</h2><div class="related"><a class="tool-link" href="/tools/invoice-generator/"><span class="sticker " style="--c:#2F6BFF"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-invoice"/></svg></span><span><strong>Invoice Generator</strong><span class="d">Fill in a form, download a clean PDF invoice.</span></span></a><a class="tool-link" href="/tools/business-name-generator/"><span class="sticker " style="--c:#8B5CF6"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-names"/></svg></span><span><strong>Business Name Generator</strong><span class="d">Keywords in, brandable name ideas out.</span></span></a></div></section>
+</div>
+<aside class="sidebar" aria-label="Sidebar">
+<aside class="ad-slot ad-slot--sidebar" aria-label="Advertisement placeholder" data-ad-slot="sidebar">
+  <!-- ============ ADSENSE PLACEHOLDER: SIDEBAR, DESKTOP ONLY ============
+       Paste your Google AdSense ad unit code BELOW this comment, then delete the
+       <span class="ad-slot__label"> line so the "placeholder" label disappears. -->
+  <span class="ad-slot__label">AD PLACEHOLDER &middot; Sidebar, desktop only &middot; 300x600 or 300x250</span>
+  <!-- ============ END ADSENSE PLACEHOLDER: SIDEBAR, DESKTOP ONLY ============ -->
+</aside>
+</aside>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="logo" href="/"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-logo"/></svg><span>BizToolbox</span></a><p style="margin-top:12px;color:#CFCBF5;max-width:34ch">Free, friendly tools for small businesses. Everything runs in your browser.</p></div>
+<div><h2>Free tools</h2><ul><li><a href="/tools/invoice-generator/">Invoice Generator</a></li><li><a href="/tools/qr-code-generator/">QR Code Generator</a></li><li><a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a></li><li><a href="/tools/social-media-image-sizes/">Social Media Image Size Guide</a></li><li><a href="/tools/business-name-generator/">Business Name Generator</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li></ul></div>
+</div>
+<p class="copy">&copy; <span id="year">2026</span> BizToolbox. Free tools, no sign-up. Not financial, legal or tax advice.</p>
+</div></footer>
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/margin.js" defer></script>
+</body>
+</html>

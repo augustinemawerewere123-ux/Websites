@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Invoice Generator – Create a PDF Invoice | BizToolbox</title>
+<meta name="description" content="Make a professional invoice online in two minutes. Add items, tax and notes, then download a clean PDF. Free, no sign-up, no watermark.">
+<link rel="canonical" href="https://biztoolbox.example/tools/invoice-generator/">
+<meta name="theme-color" content="#FFD02B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BizToolbox">
+<meta property="og:title" content="Free Invoice Generator – Create a PDF Invoice | BizToolbox">
+<meta property="og:description" content="Make a professional invoice online in two minutes. Add items, tax and notes, then download a clean PDF. Free, no sign-up, no watermark.">
+<meta property="og:url" content="https://biztoolbox.example/tools/invoice-generator/">
+<meta property="og:image" content="https://biztoolbox.example/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<!-- GOOGLE ADSENSE: after your site is approved, paste your AdSense <script> snippet here (leave empty until then). -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Invoice Generator","url":"https://biztoolbox.example/tools/invoice-generator/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","description":"Make a professional invoice online in two minutes. Add items, tax and notes, then download a clean PDF. Free, no sign-up, no watermark.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this invoice generator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no sign-up, no watermark and no limit on how many invoices you create. The site is supported by advertising instead of subscriptions."}},{"@type":"Question","name":"Do you store my invoice details?","acceptedAnswer":{"@type":"Answer","text":"No. Your PDF is built inside your browser and never uploaded to a server. If you tick the\"remember\"box, your business details are saved only in your own browser storage, and you can clear them at any time."}},{"@type":"Question","name":"Can I add my logo?","acceptedAnswer":{"@type":"Answer","text":"Not yet. For now the PDF uses a bold coloured header with your business name. You can choose from six colours to match your brand."}},{"@type":"Question","name":"Which currencies can I use?","acceptedAnswer":{"@type":"Answer","text":"Over twenty, including USD, EUR, GBP, ZAR, KES, NGN, INR and more. Amounts appear with the correct symbol or currency code on the PDF."}},{"@type":"Question","name":"Is the invoice legally valid as a tax invoice?","acceptedAnswer":{"@type":"Answer","text":"It contains the details most invoices need, but legal requirements such as tax numbers and wording differ by country. Check with your accountant or tax authority if you are unsure."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://biztoolbox.example/"},{"@type":"ListItem","position":2,"name":"Invoice Generator","item":"https://biztoolbox.example/tools/invoice-generator/"}]}</script>
+</head>
+<body data-theme="invoice">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="/" aria-label="BizToolbox home"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-logo"/></svg><span>BizToolbox</span></a>
+<nav aria-label="Main"><ul class="nav"><li><a href="/tools/invoice-generator/" aria-current="page">Invoices</a></li><li><a href="/tools/qr-code-generator/">QR Codes</a></li><li><a href="/tools/profit-margin-calculator/">Margins</a></li><li><a href="/tools/social-media-image-sizes/">Image Sizes</a></li><li><a href="/tools/business-name-generator/">Business Names</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div><h1>Free Invoice Generator</h1><p class="lede">Fill in the form, press download, get a clean PDF invoice. No account. No watermark. Your data never leaves your browser.</p>
+<ul class="badges"><li>100% free</li><li>No sign-up</li><li>PDF download</li><li>Private</li></ul></div>
+<span class="sticker sticker--lg hero-icon" style="--c:#fff"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-invoice"/></svg></span>
+</div></section>
+<div class="wrap layout">
+<div class="content">
+<section class="card tool" id="tool" aria-labelledby="tool-title">
+<h2 id="tool-title" class="tool-title">Build your invoice</h2>
+<noscript><p class="error">This tool needs JavaScript. Please switch it on in your browser to create your PDF.</p></noscript>
+<form id="inv-form" novalidate>
+ <fieldset><legend><span class="step">1</span> Your business</legend>
+  <div class="grid2">
+   <label>Business name<input id="f-name" autocomplete="organization" maxlength="80"></label>
+   <label>Email<input id="f-email" type="email" autocomplete="email" maxlength="80"></label>
+   <label>Phone<input id="f-phone" type="tel" autocomplete="tel" maxlength="40"></label>
+   <label>Tax / VAT number <span class="hint" style="display:inline;margin:0">(optional)</span><input id="f-taxid" maxlength="40"></label>
+  </div>
+  <label>Address<textarea id="f-addr" rows="3" autocomplete="street-address" maxlength="300"></textarea></label>
+  <label class="check"><input type="checkbox" id="f-remember" checked> Remember my business details on this device</label>
+ </fieldset>
+
+ <fieldset><legend><span class="step">2</span> Who are you billing?</legend>
+  <div class="grid2">
+   <label>Client name<input id="c-name" maxlength="80"></label>
+   <label>Client email <span class="hint" style="display:inline;margin:0">(optional)</span><input id="c-email" type="email" maxlength="80"></label>
+  </div>
+  <label>Client address<textarea id="c-addr" rows="3" maxlength="300"></textarea></label>
+ </fieldset>
+
+ <fieldset><legend><span class="step">3</span> Invoice details</legend>
+  <div class="grid3">
+   <label>Invoice number<input id="f-number" value="INV-001" maxlength="30"></label>
+   <label>Issue date<input id="f-date" type="date"></label>
+   <label>Due date<input id="f-due" type="date"></label>
+  </div>
+  <div class="grid3">
+   <label>Currency<select id="f-currency"></select></label>
+   <label>Paper size<select id="f-page"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
+   <div><span style="display:block;font-weight:800;font-size:.92rem">Colour</span>
+    <div class="swatches" role="radiogroup" aria-label="Invoice colour">
+     <label><input type="radio" name="accent" value="blue" checked><span style="--s:#2F6BFF" title="Blue"></span><span class="visually-hidden">Blue</span></label>
+     <label><input type="radio" name="accent" value="pink"><span style="--s:#FF4F9A" title="Pink"></span><span class="visually-hidden">Pink</span></label>
+     <label><input type="radio" name="accent" value="green"><span style="--s:#12B886" title="Green"></span><span class="visually-hidden">Green</span></label>
+     <label><input type="radio" name="accent" value="orange"><span style="--s:#FF8A1F" title="Orange"></span><span class="visually-hidden">Orange</span></label>
+     <label><input type="radio" name="accent" value="purple"><span style="--s:#8B5CF6" title="Purple"></span><span class="visually-hidden">Purple</span></label>
+     <label><input type="radio" name="accent" value="ink"><span style="--s:#161338" title="Black"></span><span class="visually-hidden">Black</span></label>
+    </div></div>
+  </div>
+ </fieldset>
+
+ <fieldset><legend><span class="step">4</span> What are you charging for?</legend>
+  <div id="items"></div>
+  <button type="button" class="btn btn--ghost btn--small" id="add-item">+ Add a line</button>
+  <div class="grid3" style="margin-top:20px">
+   <label>Discount %<input id="f-disc" type="number" min="0" max="100" step="any" inputmode="decimal" value="0"></label>
+   <label>Tax name<input id="f-taxlabel" value="Tax" maxlength="20" placeholder="VAT, GST, Sales tax"></label>
+   <label>Tax rate %<input id="f-tax" type="number" min="0" step="any" inputmode="decimal" value="0"></label>
+  </div>
+  <dl class="totals" aria-live="polite">
+   <div><dt>Subtotal</dt><dd id="t-sub">0.00</dd></div>
+   <div id="t-disc-row" hidden><dt>Discount</dt><dd id="t-disc"></dd></div>
+   <div id="t-tax-row" hidden><dt id="t-tax-label">Tax</dt><dd id="t-tax"></dd></div>
+   <div><dt>Total</dt><dd id="t-total">0.00</dd></div>
+  </dl>
+ </fieldset>
+
+ <fieldset><legend><span class="step">5</span> Notes &amp; payment details</legend>
+  <label>Shown at the bottom of the invoice<textarea id="f-notes" rows="4" maxlength="800">Payment due within 14 days. Thank you for your business!</textarea></label>
+  <label class="check"><input type="checkbox" id="f-credit" checked> Add a small &ldquo;Made free with BizToolbox&rdquo; line in the footer</label>
+ </fieldset>
+
+ <div id="inv-msg" role="status" aria-live="polite"></div>
+ <div class="btn-row">
+  <button class="btn" type="submit">Download PDF invoice</button>
+  <button class="btn btn--ghost" type="button" id="reset">Start over</button>
+ </div>
+ <p class="hint" style="margin-top:14px">Private by design: your invoice is created on your device and is never uploaded.</p>
+</form></section>
+<aside class="ad-slot ad-slot--top" aria-label="Advertisement placeholder" data-ad-slot="top">
+  <!-- ============ ADSENSE PLACEHOLDER: TOP OF GUIDE ============
+       Paste your Google AdSense ad unit code BELOW this comment, then delete the
+       <span class="ad-slot__label"> line so the "placeholder" label disappears. -->
+  <span class="ad-slot__label">AD PLACEHOLDER &middot; Top of guide &middot; responsive, e.g. 728x90 or 336x280</span>
+  <!-- ============ END ADSENSE PLACEHOLDER: TOP OF GUIDE ============ -->
+</aside>
+<article class="guide">
+<h2>How to make an invoice in four easy steps</h2>
+<p>An invoice is the document that turns finished work into money, so it should be clear, polite and hard to misread. This free invoice generator builds a tidy PDF in your browser, with no account, no watermark and nothing to install. Here is how to go from a blank form to a finished invoice in about two minutes.</p>
+<ol>
+<li><strong>Add your business details.</strong> Enter your trading name, address, email and, if you have one, a tax or VAT number. Leave the &ldquo;remember&rdquo; box ticked and the form will refill itself next time on the same device.</li>
+<li><strong>Say who you are billing.</strong> Use the client's company name and the billing address their accounts team uses, which is not always the address where you did the work.</li>
+<li><strong>List what you did.</strong> Give each product or service its own line with a quantity and a unit price. Plain wording such as &ldquo;Logo design, three concepts&rdquo; lets the client match every line against your quote.</li>
+<li><strong>Add tax, discount and notes, then download.</strong> Type a percentage if either applies, write your payment instructions in the notes box and press the big download button.</li>
+</ol>
+<aside class="ad-slot ad-slot--mid" aria-label="Advertisement placeholder" data-ad-slot="mid">
+  <!-- ============ ADSENSE PLACEHOLDER: MIDDLE OF GUIDE ============
+       Paste your Google AdSense ad unit code BELOW this comment, then delete the
+       <span class="ad-slot__label"> line so the "placeholder" label disappears. -->
+  <span class="ad-slot__label">AD PLACEHOLDER &middot; Middle of guide &middot; responsive, e.g. 336x280 or in-article</span>
+  <!-- ============ END ADSENSE PLACEHOLDER: MIDDLE OF GUIDE ============ -->
+</aside>
+<h2>What every good invoice includes</h2>
+<ul>
+<li><strong>A unique invoice number.</strong> Count upwards (INV-001, INV-002) so you and your client can always point to one specific bill.</li>
+<li><strong>Two dates.</strong> The issue date starts the clock, and the due date tells the client exactly when payment is expected.</li>
+<li><strong>Your legal or trading name</strong> and contact details, so the client knows where to send questions.</li>
+<li><strong>Payment instructions.</strong> Put bank details, a mobile money number or a payment link in the notes. Every extra question you make the client ask delays your money.</li>
+<li><strong>A clear total</strong> with tax and discounts shown as separate lines.</li>
+</ul>
+<h2>Tips for getting paid faster</h2>
+<p>Send the invoice the same day you finish the job, while the work is fresh in your client's mind. Short terms of seven to fourteen days work better than thirty. Email the PDF directly to the person who approves payments, and mention the due date in the message itself. Finally, keep a copy of every invoice: most countries expect you to hold sales records for several years, and your accountant will thank you.</p>
+<p>Tax rules for invoices differ from country to country, so check what your local tax authority requires before relying on any template.</p>
+</article>
+<section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Quick questions</h2>
+<details><summary>Is this invoice generator really free?</summary><p>Yes. There is no sign-up, no watermark and no limit on how many invoices you create. The site is supported by advertising instead of subscriptions.</p></details>
+<details><summary>Do you store my invoice details?</summary><p>No. Your PDF is built inside your browser and never uploaded to a server. If you tick the &ldquo;remember&rdquo; box, your business details are saved only in your own browser storage, and you can clear them at any time.</p></details>
+<details><summary>Can I add my logo?</summary><p>Not yet. For now the PDF uses a bold coloured header with your business name. You can choose from six colours to match your brand.</p></details>
+<details><summary>Which currencies can I use?</summary><p>Over twenty, including USD, EUR, GBP, ZAR, KES, NGN, INR and more. Amounts appear with the correct symbol or currency code on the PDF.</p></details>
+<details><summary>Is the invoice legally valid as a tax invoice?</summary><p>It contains the details most invoices need, but legal requirements such as tax numbers and wording differ by country. Check with your accountant or tax authority if you are unsure.</p></details>
+</section>
+<section aria-labelledby="more-title"><h2 id="more-title">Try these free tools next</h2><div class="related"><a class="tool-link" href="/tools/profit-margin-calculator/"><span class="sticker " style="--c:#19D3A2"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-margin"/></svg></span><span><strong>Profit Margin Calculator</strong><span class="d">Find margin, markup and the right selling price.</span></span></a><a class="tool-link" href="/tools/qr-code-generator/"><span class="sticker " style="--c:#FF4F9A"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-qr"/></svg></span><span><strong>QR Code Generator</strong><span class="d">Link or text in, crisp QR code out.</span></span></a></div></section>
+</div>
+<aside class="sidebar" aria-label="Sidebar">
+<aside class="ad-slot ad-slot--sidebar" aria-label="Advertisement placeholder" data-ad-slot="sidebar">
+  <!-- ============ ADSENSE PLACEHOLDER: SIDEBAR, DESKTOP ONLY ============
+       Paste your Google AdSense ad unit code BELOW this comment, then delete the
+       <span class="ad-slot__label"> line so the "placeholder" label disappears. -->
+  <span class="ad-slot__label">AD PLACEHOLDER &middot; Sidebar, desktop only &middot; 300x600 or 300x250</span>
+  <!-- ============ END ADSENSE PLACEHOLDER: SIDEBAR, DESKTOP ONLY ============ -->
+</aside>
+</aside>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="logo" href="/"><svg class="" aria-hidden="true" focusable="false"><use href="/assets/img/icons.svg#i-logo"/></svg><span>BizToolbox</span></a><p style="margin-top:12px;color:#CFCBF5;max-width:34ch">Free, friendly tools for small businesses. Everything runs in your browser.</p></div>
+<div><h2>Free tools</h2><ul><li><a href="/tools/invoice-generator/">Invoice Generator</a></li><li><a href="/tools/qr-code-generator/">QR Code Generator</a></li><li><a href="/tools/profit-margin-calculator/">Profit Margin Calculator</a></li><li><a href="/tools/social-media-image-sizes/">Social Media Image Size Guide</a></li><li><a href="/tools/business-name-generator/">Business Name Generator</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms of Use</a></li></ul></div>
+</div>
+<p class="copy">&copy; <span id="year">2026</span> BizToolbox. Free tools, no sign-up. Not financial, legal or tax advice.</p>
+</div></footer>
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/pdf.js" defer></script>
+<script src="/assets/js/invoice.js" defer></script>
+</body>
+</html>
