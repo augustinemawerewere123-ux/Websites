@@ -15,3 +15,15 @@ Static site (HTML, CSS, vanilla JS) with five free small-business tools. No buil
 - `_headers`, `sitemap.xml`, `robots.txt`
 
 Local preview: `python3 -m http.server 8000` then open http://localhost:8000
+
+## Pre-publish check
+
+Run before every publish:
+
+```bash
+node scripts/check-site.mjs            # all checks, including a headless browser pass
+node scripts/check-site.mjs --external # also test outbound links
+node scripts/check-site.mjs --no-browser
+```
+
+It exits with code 1 if anything blocks publishing (broken links, missing alt text, placeholder domains, console errors, sideways scrolling on mobile), so it can also run in CI.
