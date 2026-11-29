@@ -50,4 +50,9 @@
     <lastmod>2026-11-27</lastmod>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://biztoolbox.example/skills/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.5</priority>
+  </url>
 </urlset>

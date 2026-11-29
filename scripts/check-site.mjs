@@ -224,7 +224,7 @@ async function browserChecks() {
         await pg.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort()); // offline: external hosts aren't judged here
         try { await pg.goto(base + urlOf(f), { waitUntil: "load", timeout: 15000 }); } catch (e) { add("error", page, `Page did not load: ${e.message.slice(0, 100)}`); await ctx.close(); continue; }
         const r = await pg.evaluate(() => {
-          const out = { overflow: document.documentElement.scrollWidth - innerWidth, noName: [], small: 0, brokenImgs: [], unlabelled: [] };
+          const out = { overflow: document.documentElement.scrollWidth - innerWidth, noName: [], small: [], brokenImgs: [], unlabelled: [] };
           document.querySelectorAll("input,select,textarea").forEach(el => {
             if (["hidden", "submit", "button", "reset", "image"].includes(el.type)) return;
             if (!el.labels?.length && !el.getAttribute("aria-label") && !el.getAttribute("aria-labelledby") && !el.title)
@@ -234,7 +234,7 @@ async function browserChecks() {
           document.querySelectorAll("button,a[href]").forEach(el => {
             if (!nameOf(el)) out.noName.push(el.outerHTML.slice(0, 70));
             const b = el.getBoundingClientRect();
-            if (innerWidth < 500 && b.width && b.height && (b.width < 24 || b.height < 24) && getComputedStyle(el).display !== "inline") out.small++;
+            if (innerWidth < 500 && b.width && b.height && (b.width < 24 || b.height < 24) && getComputedStyle(el).display !== "inline") out.small.push(el.outerHTML.slice(0, 80));
           });
           document.querySelectorAll("img").forEach(i => { if (i.complete && !i.naturalWidth) out.brokenImgs.push(i.getAttribute("src")); });
           return out;
@@ -243,7 +243,7 @@ async function browserChecks() {
         r.noName.slice(0, 5).forEach(h => add("error", page, `Button or link with no readable name: ${h}`));
         if (label === "desktop") r.unlabelled.forEach(h => add("warn", rel(f), `Form field has no label: ${h}`));
         r.brokenImgs.forEach(s => add("error", page, `Image failed to render: ${s}`));
-        if (r.small) add("warn", page, `${r.small} tap targets are smaller than 24px`);
+        r.small.slice(0, 5).forEach(h => add("warn", page, `Tap target smaller than 24px: ${h}`));
         await ctx.close();
       }
     }
