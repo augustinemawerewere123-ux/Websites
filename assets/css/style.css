@@ -247,3 +247,4 @@ details.mini summary{font-weight:800;cursor:pointer;padding:10px 0}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.site-header,.site-footer,.ad-slot,.sidebar{display:none}}
+.tool-card a.go{padding:.6rem 0}

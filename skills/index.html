@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude's Skill Shelf</title>
+<meta name="description" content="Everything Claude can do in this workspace: 34 skills and 7 connected apps, searchable.">
+<link rel="icon" href="../favicon.svg">
+<link rel="canonical" href="https://biztoolbox.example/skills/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claude's Skill Shelf">
+<meta property="og:description" content="Everything Claude can do in this workspace: 34 skills and 7 connected apps, searchable.">
+<meta property="og:url" content="https://biztoolbox.example/skills/">
+<meta property="og:image" content="https://biztoolbox.example/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E9EEF3; --ink:#12203A; --muted:#4A5873; --line:#B9C5D3;
+  --blue:#2450E0; --sun:#F4B733; --white:#fff;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.55 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1rem}
+header.hero{padding:4rem 0 2.5rem}
+h1{font:800 clamp(2.6rem,8vw,5.6rem)/.95 var(--display);letter-spacing:-.03em;margin:0 0 1.25rem;max-width:12ch}
+.lede{max-width:34rem;color:var(--muted);font-size:1.125rem;margin:0 0 2rem}
+.ask{display:block;max-width:40rem}
+.ask label{display:block;font-weight:600;margin-bottom:.4rem}
+.ask input{width:100%;font:500 1.25rem var(--body);padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:.4rem;background:var(--white);color:var(--ink)}
+.ask input::placeholder{color:#7a889f}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 0;padding:0;list-style:none}
+.chips button{font:500 .9rem var(--body);padding:.4rem .8rem;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:2rem;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.chips button:hover{background:var(--sun);border-color:var(--ink);color:var(--ink)}
+.count{margin:1.25rem 0 0;color:var(--muted);font-size:.95rem}
+main{padding-bottom:4rem}
+.group{margin-top:2.5rem}
+.group h2{font:800 1.6rem/1.1 var(--display);letter-spacing:-.01em;margin:0;padding-bottom:.4rem;border-bottom:3px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.group h2 span{font:500 .9rem var(--body);color:var(--muted)}
+.group>p{margin:.5rem 0 0;color:var(--muted);max-width:40rem}
+.skill{display:grid;grid-template-columns:minmax(10rem,15rem) 1fr auto;gap:.5rem 1.5rem;align-items:baseline;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.skill b{font:600 1.05rem var(--display)}
+.skill p{margin:0;max-width:44rem}
+.skill button{font:600 .85rem var(--body);padding:.35rem .7rem;border:1.5px solid var(--blue);color:var(--blue);background:transparent;border-radius:.3rem;cursor:pointer;white-space:nowrap}
+.skill button:hover{background:var(--blue);color:var(--white)}
+.skill button.done{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1px;background:var(--ink);border:2px solid var(--ink);margin-top:1rem}
+.apps div{background:var(--paper);padding:1rem}
+.apps b{display:block;font:800 1.15rem var(--display)}
+.apps span{color:var(--muted);font-size:.93rem}
+.empty{margin-top:3rem;padding:1.5rem;border:2px dashed var(--ink);background:var(--white)}
+.empty b{font:800 1.3rem var(--display)}
+[hidden]{display:none!important}
+footer{border-top:3px solid var(--ink);padding:1.5rem 0 3rem;color:var(--muted);font-size:.93rem}
+@media(max-width:40rem){
+  .skill{grid-template-columns:1fr}
+  .skill button{justify-self:start}
+}
+@media(prefers-reduced-motion:no-preference){
+  h1{animation:rise .6s ease-out both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <h1>Claude's skill shelf</h1>
+  <p class="lede">Everything Claude can do in this workspace, from slide decks to security reviews. Say what you need and find the skill that does it.</p>
+  <div class="ask">
+    <label for="q">What do you need done?</label>
+    <input id="q" type="search" placeholder="Try “spreadsheet”, “review my code”, or “chart”" autocomplete="off">
+  </div>
+  <ul class="chips" id="chips" aria-label="Filter by area"></ul>
+  <p class="count" id="count" aria-live="polite"></p>
+</div></header>
+
+<main class="wrap" id="list"></main>
+
+<footer><div class="wrap">Select “Copy command” on any skill, then paste it into a Claude Code session to run it.</div></footer>
+
+<script>
+const groups=[
+ {id:"design",name:"Design and visuals",blurb:"Pages, interfaces, charts and diagrams that look deliberate."},
+ {id:"docs",name:"Documents and files",blurb:"Write, read and edit the formats people actually send around."},
+ {id:"research",name:"Research",blurb:"Dig through many sources and come back with a written answer."},
+ {id:"code",name:"Code and review",blurb:"Check, tidy, run and document a codebase."},
+ {id:"claude",name:"Claude setup",blurb:"Tune Claude Code itself and build your own skills."},
+ {id:"browse",name:"Browser and computer",blurb:"Work inside real apps and websites."},
+ {id:"creator",name:"Creator tools",blurb:"A pipeline for AI characters, scripts and digital products."},
+ {id:"daily",name:"Daily routine",blurb:"Start the day with what matters."}
+];
+const skills=[
+ ["frontend-design","design","Design distinctive pages and interfaces with deliberate type, color and layout."],
+ ["artifact-design","design","Set the page rules for any shareable web page Claude publishes."],
+ ["artifact-diagramming","design","Draw clear inline diagrams that explain how something works."],
+ ["artifact-capabilities","design","Give published pages live data, shared state, file storage or viewer awareness."],
+ ["dataviz","design","Build charts, dashboards and stat tiles with a consistent, accessible palette."],
+ ["docs","docs","Create editable shared documents: reports, proposals, resumes, letters and guides."],
+ ["docx","docs","Create, read and edit Word files, including tracked changes and comments."],
+ ["pdf","docs","Read, merge, split, fill, encrypt and OCR PDF files."],
+ ["pptx","docs","Create and edit PowerPoint decks, templates and speaker notes."],
+ ["xlsx","docs","Build, clean and fix spreadsheets and CSV files with formulas and charts."],
+ ["google-workspace","docs","Create and edit Google Docs, Sheets and Slides in your Drive."],
+ ["deep-research","research","Search across many sources and write a full, cited report."],
+ ["code-review","code","Review a diff, PR or branch for bugs at the depth you choose."],
+ ["simplify","code","Clean up changed code for reuse, clarity and efficiency."],
+ ["security-review","code","Review pending changes on a branch for security problems."],
+ ["run","code","Launch the project's app and confirm a change works in practice."],
+ ["init","code","Write a CLAUDE.md that documents the codebase."],
+ ["claude-api","code","Build with the Claude API: models, tools, streaming, caching and migration."],
+ ["session-start-hook","code","Add a startup hook so cloud sessions come up ready to work."],
+ ["update-config","claude","Change Claude Code settings: permissions, hooks and environment variables."],
+ ["keybindings-help","claude","Rebind keys and add chord shortcuts."],
+ ["fewer-permission-prompts","claude","Allowlist your common read-only commands to cut approval prompts."],
+ ["loop","claude","Repeat a prompt or command on an interval, or let Claude set the pace."],
+ ["plugin-authoring","claude","Make mods: themes, panes, status lines, slash commands and hooks."],
+ ["skill-creator","claude","Write, test and improve your own skills."],
+ ["import-memory","claude","Bring a memory export from another assistant into Claude."],
+ ["built-in-browser","browse","Use the browser pane in the Claude desktop app, with its saved sign-ins."],
+ ["chrome-browser","browse","Act in your real Chrome with the Claude extension."],
+ ["computer-use","browse","Look at your screen and control desktop apps."],
+ ["charsheet-soul","creator","Write character sheet prompts for Higgsfield Soul."],
+ ["content-engine","creator","Pitch ranked content ideas, then write record-ready scripts."],
+ ["digital-product","creator","Design and write a sellable guide, challenge or workbook."],
+ ["ugc-influencer-video","creator","Write video prompts for character-driven social clips."],
+ ["morning","daily","Show your morning brief, or schedule it each weekday."]
+];
+const apps=[
+ ["Canva","Generate, edit, resize and export designs."],
+ ["Gmail","Search, draft, label and send email."],
+ ["GitHub","Branches, issues, pull requests and CI logs."],
+ ["Google Drive","Find, read, share and organize files."],
+ ["Google Docs","Read and update documents."],
+ ["Google Sheets","Read, write and format spreadsheet data."],
+ ["Google Slides","Read and update presentations."]
+];
+const list=document.getElementById("list"),q=document.getElementById("q"),chips=document.getElementById("chips"),count=document.getElementById("count");
+let active="all";
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+function chip(id,label){
+  const li=el("li"),b=el("button",null,label);b.type="button";b.dataset.id=id;
+  b.setAttribute("aria-pressed",id===active);
+  b.onclick=()=>{active=id;[...chips.querySelectorAll("button")].forEach(x=>x.setAttribute("aria-pressed",x.dataset.id===id));render()};
+  li.append(b);chips.append(li);
+}
+chip("all","All");groups.forEach(g=>chip(g.id,g.name));chip("apps","Connected apps");
+
+function copy(btn,text){
+  const ok=()=>{btn.textContent="Copied";btn.classList.add("done");setTimeout(()=>{btn.textContent="Copy command";btn.classList.remove("done")},1500)};
+  (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(ok,()=>{
+    const t=el("textarea");t.value=text;document.body.append(t);t.select();try{document.execCommand("copy");ok()}catch(e){}t.remove()});
+}
+
+function render(){
+  const term=q.value.trim().toLowerCase();
+  list.replaceChildren();
+  let shown=0;
+  groups.forEach(g=>{
+    if(active!=="all"&&active!==g.id)return;
+    const items=skills.filter(s=>s[1]===g.id&&(!term||(s[0]+" "+s[2]+" "+g.name).toLowerCase().includes(term)));
+    if(!items.length)return;
+    shown+=items.length;
+    const sec=el("section","group");
+    const h=el("h2",null,g.name);h.append(el("span",null,items.length+(items.length===1?" skill":" skills")));
+    sec.append(h,el("p",null,g.blurb));
+    items.forEach(s=>{
+      const r=el("div","skill");
+      r.append(el("b",null,s[0]),el("p",null,s[2]));
+      const b=el("button",null,"Copy command");b.type="button";b.setAttribute("aria-label","Copy command for "+s[0]);
+      b.onclick=()=>copy(b,"/"+s[0]);r.append(b);sec.append(r);
+    });
+    list.append(sec);
+  });
+  const appItems=apps.filter(a=>(active==="all"||active==="apps")&&(!term||(a[0]+" "+a[1]).toLowerCase().includes(term)));
+  if(appItems.length){
+    shown+=appItems.length;
+    const sec=el("section","group");
+    const h=el("h2",null,"Connected apps");h.append(el("span",null,appItems.length+" apps"));
+    sec.append(h,el("p",null,"Claude can act directly in these accounts, with your approval."));
+    const grid=el("div","apps");
+    appItems.forEach(a=>{const d=el("div");d.append(el("b",null,a[0]),el("span",null,a[1]));grid.append(d)});
+    sec.append(grid);list.append(sec);
+  }
+  if(!shown){
+    const e=el("div","empty");
+    e.append(el("b",null,"Nothing matches “"+q.value.trim()+"”"));
+    e.append(el("p",null,"Try a shorter word like “doc”, “chart” or “code”, or clear the filter above."));
+    list.append(e);
+  }
+  count.textContent=shown+(shown===1?" result":" results");
+}
+q.addEventListener("input",render);
+render();
+</script>
+</body>
+</html>
